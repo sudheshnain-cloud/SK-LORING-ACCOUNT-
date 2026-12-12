@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123c35"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><title>SK LORING ACCOUNT</title>
+<style>
+:root{--g:#123c35;--g2:#205e50;--bg:#f2f6f3;--card:#fff;--ink:#17231e;--muted:#6d7b73;--line:#e0e9e3;--gold:#e8bd58}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--g),var(--g2));color:white;padding:20px 17px 17px;border-radius:0 0 22px 22px}
+.brand{font-size:11px;letter-spacing:2px;color:#d9e8df;font-weight:800}h1{font-size:22px;margin:5px 0}.sub{font-size:12px;color:#d9e8df}
+main{max-width:720px;margin:auto;padding:14px 13px 94px}.screen{display:none}.screen.active{display:block}h2{font-size:18px;margin:8px 0 13px}
+.panel,.entry,.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}
+.field{margin:11px 0}.field label{display:block;font-size:12px;font-weight:750;color:#52635a;margin-bottom:5px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d8e2dc;border-radius:10px;background:white;font:inherit;color:var(--ink)}textarea{min-height:70px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--g);color:white;font-weight:750}.btn.light{background:#e8f0eb;color:var(--g)}.btn.warn{background:#fff0ee;color:#a43c35}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.line{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.line:last-child{border:0}.muted{color:var(--muted);font-size:12px}.profit{color:var(--g);font-weight:850}
+.entrytop{display:flex;justify-content:space-between;gap:8px}.entry strong{font-size:15px}.pill{font-size:11px;border-radius:20px;padding:4px 8px;background:#fff1d2;color:#79570c;white-space:nowrap}.pill.paid{background:#e4f4e9;color:#21613d}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat small{color:var(--muted);font-size:11px}.stat b{display:block;font-size:18px;margin-top:4px}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:6px 3px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#68766f;font-size:10px;padding:5px 0}nav button span{display:block;font-size:19px}nav button.active{color:var(--g);font-weight:850}
+.search{margin:8px 0}.empty{text-align:center;color:var(--muted);padding:22px 8px}.linkbtn{border:0;background:none;color:var(--g);font:inherit;font-weight:800;padding:0;text-align:left}
+#lock{position:fixed;inset:0;background:var(--g);z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;color:#fff}#lock .box{width:100%;max-width:330px;text-align:center}#pin{text-align:center;font-size:24px;letter-spacing:9px;margin:16px 0}#unlock{width:100%;background:var(--gold);color:#24352d}
+</style></head><body>
+<div id="lock"><div class="box"><div class="brand">SK LORING ACCOUNT</div><h1>Account Book</h1><p id="lockMsg">Create your 4-digit PIN</p><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button class="btn" id="unlock">Continue</button><p class="muted" style="color:#d9e8df">Personal account · Saved on this device</p></div></div>
+<header><div class="brand">SK LORING ACCOUNT</div><h1>Account Book</h1><div class="sub">Work Records · Payments · Reports</div></header>
+<main>
+<section id="add" class="screen active"><h2 id="formHeading">Add Work</h2><div class="panel"><form id="workForm">
+<input id="recordId" type="hidden">
+<div class="field"><label>Customer Name *</label><input id="customer" required placeholder="Customer name"></div>
+<div class="grid2"><div class="field"><label>Out Date</label><input id="outDate" type="date"></div><div class="field"><label>In Date</label><input id="inDate" type="date"></div></div>
+<div class="field"><label>Work Details</label><textarea id="details" placeholder="Enter work details"></textarea></div>
+<div class="grid4"><div class="field"><label>Total Payment (Rs.) *</label><input id="total" type="number" min="0" step="0.01" required placeholder="0"></div><div class="field"><label>Received Rs.</label><input id="received" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Pending Rs.</label><input id="pending" type="number" readonly value="0"></div><div class="field"><label>Expenses</label><input id="expense" type="number" min="0" step="0.01" value="0"></div></div>
+<div class="line"><span>Profit</span><b class="profit" id="profitPreview">Rs. 0</b></div>
+<div class="actions"><button class="btn" type="submit">Save Work</button><button class="btn light" type="button" id="clear">Clear</button></div>
+</form></div></section>
+<section id="monthly" class="screen"><h2>Monthly Reports</h2><div class="panel"><div class="field"><label>Select Month</label><input id="month" type="month"></div><div id="monthReport"></div></div></section>
+<section id="yearly" class="screen"><h2>Yearly Reports</h2><div class="panel"><div class="field"><label>Select Year</label><select id="year"></select></div><div id="yearReport"></div></div></section>
+<section id="pendingPage" class="screen"><h2>Pending Payments</h2><input class="search" id="pendingSearch" placeholder="Search customer"><div id="pendingList"></div></section>
+<section id="customersPage" class="screen"><h2>Customers</h2><input class="search" id="customerSearch" placeholder="Search customer"><div id="customerList"></div><div id="customerDetail"></div></section>
+<div class="panel"><div class="muted">Data Backup</div><div class="actions"><button class="btn light" id="backup">Download Backup</button><button class="btn light" id="csv">Export CSV</button><label class="btn light">Restore Backup<input id="restore" type="file" accept=".json" hidden></label></div><div class="muted" style="margin-top:10px">Records are saved in this browser on this phone. Download backups regularly.</div></div>
+</main>
+<nav><button class="active" data-page="add"><span>＋</span>Add Work</button><button data-page="monthly"><span>▦</span>Monthly</button><button data-page="yearly"><span>▤</span>Yearly</button><button data-page="pendingPage"><span>₹</span>Pending</button><button data-page="customersPage"><span>♙</span>Customers</button></nav>
+<script>
+const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10),fmt=n=>'Rs. '+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+let records=JSON.parse(localStorage.getItem('sklb_v2_records')||'[]');
+const save=()=>localStorage.setItem('sklb_v2_records',JSON.stringify(records));
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function sums(a){return a.reduce((t,r)=>(t.work+=+r.total||0,t.received+=+r.received||0,t.expense+=+r.expense||0,t),{work:0,received:0,expense:0})}
+function nav(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='monthly')report('month');if(id==='yearly')report('year');if(id==='pendingPage')renderPending();if(id==='customersPage')renderCustomers()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.page));
+function calc(){let t=+$('total').value||0,r=+$('received').value||0,e=+$('expense').value||0;$('pending').value=(t-r).toFixed(2);$('profitPreview').textContent=fmt(t-e)}
+['total','received','expense'].forEach(id=>$(id).oninput=calc);
+function reset(){$('workForm').reset();$('recordId').value='';$('received').value=0;$('expense').value=0;$('pending').value=0;$('formHeading').textContent='Add Work';calc()}
+$('clear').onclick=reset;
+$('workForm').onsubmit=e=>{e.preventDefault();let id=$('recordId').value,r={id:id||String(Date.now()),customer:$('customer').value.trim(),outDate:$('outDate').value,inDate:$('inDate').value,details:$('details').value.trim(),total:+$('total').value,received:+$('received').value||0,expense:+$('expense').value||0};if(id)records=records.map(x=>x.id===id?r:x);else records.push(r);save();reset();alert('Work saved successfully.');};
+function workCard(r,i){let p=+r.total-+r.received;return `<div class="entry"><div class="entrytop"><div><strong>Work ${i+1}</strong><div class="muted">Out: ${r.outDate||'—'} · In: ${r.inDate||'—'}</div></div><span class="pill ${p<=0?'paid':''}">${p<=0?'Paid':'Pending'}</span></div><div class="muted" style="margin:7px 0">${esc(r.details||'No work details')}</div><div class="line"><span>Payment ${fmt(r.total)}</span><span>Received ${fmt(r.received)}</span></div><div class="line"><span>Pending ${fmt(p)}</span><span>Expenses ${fmt(r.expense)}</span></div><div class="line"><b class="profit">Profit ${fmt(r.total-r.expense)}</b><span class="actions" style="margin:0"><button class="btn light" onclick="editRecord('${r.id}')">Edit</button><button class="btn warn" onclick="deleteRecord('${r.id}')">Delete</button></span></div></div>`}
+window.editRecord=id=>{let r=records.find(x=>x.id===id);if(!r)return;nav('add');$('recordId').value=r.id;$('customer').value=r.customer;$('outDate').value=r.outDate;$('inDate').value=r.inDate;$('details').value=r.details;$('total').value=r.total;$('received').value=r.received;$('expense').value=r.expense;$('formHeading').textContent='Edit Work';calc()};
+window.deleteRecord=id=>{if(confirm('Delete this work entry?')){records=records.filter(x=>x.id!==id);save();renderPending();renderCustomers();report('month');report('year')}};
+function report(kind){let v=kind==='month'?($('month').value||today().slice(0,7)):($('year').value||today().slice(0,4));let a=records.filter(r=>{let d=r.outDate||r.inDate;return d&&(kind==='month'?d.startsWith(v):d.startsWith(v))}),t=sums(a),target=kind==='month'?'monthReport':'yearReport';$(target).innerHTML=`<div class="line"><span>Total Work</span><b>${a.length}</b></div><div class="line"><span>Total Work Payment</span><b>${fmt(t.work)}</b></div><div class="line"><span>Total Expenses</span><b>${fmt(t.expense)}</b></div><div class="line"><span>Total Profit</span><b class="profit">${fmt(t.work-t.expense)}</b></div><div class="line"><span>Pending Rs.</span><b>${fmt(t.work-t.received)}</b></div>`}
+$('month').value=today().slice(0,7);$('month').onchange=()=>report('month');let y=+today().slice(0,4);$('year').innerHTML=Array.from({length:15},(_,i)=>`<option>${y-i}</option>`).join('');$('year').onchange=()=>report('year');
+function grouped(){let m={};records.forEach(r=>{let k=r.customer.toLowerCase();if(!m[k])m[k]={name:r.customer,work:0,total:0,received:0,pending:0,items:[]};let c=m[k];c.work++;c.total+=+r.total;c.received+=+r.received;c.pending+=+r.total-(+r.received);c.items.push(r)});return Object.values(m)}
+function renderPending(){let q=$('pendingSearch').value.toLowerCase(),a=grouped().filter(c=>c.pending>0&&c.name.toLowerCase().includes(q));$('pendingList').innerHTML=a.map(c=>`<div class="entry"><strong>${esc(c.name)}</strong><div class="line"><span>Pending Rs.</span><b class="profit">${fmt(c.pending)}</b></div></div>`).join('')||'<div class="empty">No pending payments.</div>'}
+$('pendingSearch').oninput=renderPending;
+function renderCustomers(){let q=$('customerSearch').value.toLowerCase(),a=grouped().filter(c=>c.name.toLowerCase().includes(q));$('customerList').innerHTML=a.map(c=>`<div class="entry"><button class="linkbtn" onclick="showCustomer('${encodeURIComponent(c.name)}')">${esc(c.name)}</button><div class="line"><span>Total Work: ${c.work}</span><span>Total Payment: ${fmt(c.total)}</span></div><div class="line"><span>Received: ${fmt(c.received)}</span><b>Pending: ${fmt(c.pending)}</b></div><div class="muted">Tap customer name to see all work records</div></div>`).join('')||'<div class="empty">No customer records yet.</div>'}
+$('customerSearch').oninput=renderCustomers;
+window.showCustomer=n=>{let c=grouped().find(x=>x.name===decodeURIComponent(n));if(!c)return;$('customerDetail').innerHTML=`<div class="panel"><div class="actions"><button class="btn light" onclick="$('customerDetail').innerHTML=''">← Back</button></div><h2>${esc(c.name)}</h2><div class="line"><span>Total Work</span><b>${c.work}</b></div><div class="line"><span>Total Payment</span><b>${fmt(c.total)}</b></div><div class="line"><span>Received</span><b>${fmt(c.received)}</b></div><div class="line"><span>Pending</span><b class="profit">${fmt(c.pending)}</b></div><h2>All Work History</h2>${c.items.map((r,i)=>workCard(r,i)).join('')}<div class="line"><b>Total Payment</b><b>${fmt(c.total)}</b></div><div class="line"><b>Received</b><b>${fmt(c.received)}</b></div><div class="line"><b>Pending</b><b>${fmt(c.pending)}</b></div></div>`};
+$('backup').onclick=()=>download('SK-Loring-Backup.json',JSON.stringify({records,pin:localStorage.getItem('sklb_pin')||''},null,2),'application/json');
+$('csv').onclick=()=>{let rows=[['Customer','Out Date','In Date','Work Details','Total Payment','Received','Pending','Expenses','Profit'],...records.map(r=>[r.customer,r.outDate,r.inDate,r.details,r.total,r.received,r.total-r.received,r.expense,r.total-r.expense])];download('SK-Loring-Accounts.csv',rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+function download(n,c,t){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([c],{type:t}));a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('restore').onchange=async e=>{try{let b=JSON.parse(await e.target.files[0].text());if(!Array.isArray(b.records))throw 0;if(confirm('Replace current records with this backup?')){records=b.records;save();renderCustomers();renderPending();alert('Backup restored.')}}catch{alert('Invalid backup file')}e.target.value=''};
+function initPin(){let p=localStorage.getItem('sklb_pin');$('lockMsg').textContent=p?'Enter your 4-digit PIN':'Create your 4-digit PIN';$('unlock').textContent=p?'Unlock':'Set PIN'}
+$('unlock').onclick=()=>{let v=$('pin').value,old=localStorage.getItem('sklb_pin');if(!/^\d{4}$/.test(v))return alert('Enter exactly 4 digits');if(old&&old!==v)return alert('Incorrect PIN');if(!old)localStorage.setItem('sklb_pin',v);$('lock').style.display='none';$('pin').value=''};
+initPin();calc();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
